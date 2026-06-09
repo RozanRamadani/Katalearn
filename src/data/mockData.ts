@@ -51,8 +51,8 @@ export const courses: Course[] = [
         id: 'ch1',
         title: 'Pengenalan React',
         modules: [
-          { id: 'm1', title: 'Apa itu React?', type: 'video', duration: '10:30', completed: true },
-          { id: 'm2', title: 'Setup Environment', type: 'video', duration: '15:20', completed: true },
+          { id: 'm1', title: 'Apa itu React?', type: 'video', duration: '10:30', completed: true, videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4', content: '<p>React adalah pustaka JavaScript front-end sumber terbuka untuk membangun antarmuka pengguna atau komponen UI. React dikelola oleh Facebook dan komunitas pengembang individu dan perusahaan.</p><p>Dalam video ini, kita akan membahas:</p><ul><li>Sejarah singkat React</li><li>Mengapa menggunakan React</li><li>Konsep Virtual DOM</li></ul>' },
+          { id: 'm2', title: 'Setup Environment', type: 'text', duration: '15 min read', completed: true, content: '<h2>Persiapan Lingkungan Pengembangan (Setup Environment)</h2><p>Sebelum kita mulai menulis kode React, kita perlu menyiapkan beberapa alat:</p><h3>1. Node.js dan npm</h3><p>Unduh dan instal Node.js dari situs resminya. npm (Node Package Manager) akan otomatis terinstal bersama Node.js.</p><h3>2. Kode Editor</h3><p>Kami merekomendasikan <strong>Visual Studio Code</strong> karena cepat, ringan, dan memiliki banyak ekstensi berguna untuk pengembangan React.</p><h3>3. Ekstensi VS Code</h3><ul><li>ESLint</li><li>Prettier</li><li>ES7+ React/Redux/React-Native snippets</li></ul>' },
           { id: 'm3', title: 'Kuis: Pengenalan', type: 'quiz', questionCount: 5, completed: true },
         ],
       },

@@ -33,9 +33,23 @@ import KelolaKupon from './pages/instructor/KelolaKupon';
 import Notifikasi from './pages/instructor/Notifikasi';
 import InstructorProfil from './pages/instructor/InstructorProfil';
 
+// Admin
+import AdminDashboard from './pages/admin/AdminDashboard';
+import ContentModeration from './pages/admin/ContentModeration';
+import InstructorKYC from './pages/admin/InstructorKYC';
+import ManageContent from './pages/admin/ManageContent';
+import CategoryManagement from './pages/admin/CategoryManagement';
+import UserManagement from './pages/admin/UserManagement';
+import TransactionLog from './pages/admin/TransactionLog';
+import PayoutRequests from './pages/admin/PayoutRequests';
+import Reports from './pages/admin/Reports';
+import PlatformSettings from './pages/admin/PlatformSettings';
+
 // Navigation
 import StudentBottomNav from './components/navigation/StudentBottomNav';
 import InstructorBottomNav from './components/navigation/InstructorBottomNav';
+import AdminSidebar from './components/navigation/AdminSidebar';
+import AdminHeader from './components/navigation/AdminHeader';
 
 const StudentLayout: React.FC = () => (
   <div className="relative min-h-screen">
@@ -55,6 +69,18 @@ const InstructorLayout: React.FC = () => (
       <div className="max-w-6xl mx-auto">
         <Outlet />
       </div>
+    </div>
+  </div>
+);
+
+const AdminLayout: React.FC = () => (
+  <div className="relative min-h-screen bg-surface">
+    <AdminSidebar />
+    <div className="lg:ml-[260px] min-h-screen flex flex-col">
+      <AdminHeader />
+      <main className="flex-1">
+        <Outlet />
+      </main>
     </div>
   </div>
 );
@@ -92,7 +118,8 @@ const AppRoutes: React.FC = () => {
       <Route path="/student/keranjang" element={<ProtectedRoute><Keranjang /></ProtectedRoute>} />
       <Route path="/student/pembayaran" element={<ProtectedRoute><Pembayaran /></ProtectedRoute>} />
       <Route path="/student/pembayaran-sukses" element={<ProtectedRoute><PembayaranSukses /></ProtectedRoute>} />
-      <Route path="/student/materi/:id" element={<ProtectedRoute><MateriKursus /></ProtectedRoute>} />
+      <Route path="/student/materi/:courseId" element={<ProtectedRoute><MateriKursus /></ProtectedRoute>} />
+      <Route path="/student/materi/:courseId/:moduleId" element={<ProtectedRoute><MateriKursus /></ProtectedRoute>} />
       <Route path="/student/quiz/:courseId/:moduleId" element={<ProtectedRoute><QuizPage /></ProtectedRoute>} />
       <Route path="/student/notifikasi" element={<ProtectedRoute><Notifikasi /></ProtectedRoute>} />
 
@@ -110,6 +137,20 @@ const AppRoutes: React.FC = () => {
       <Route path="/instructor/konten/artikel/buat" element={<ProtectedRoute><CreateKursus /></ProtectedRoute>} />
       <Route path="/instructor/kupon" element={<ProtectedRoute><KelolaKupon /></ProtectedRoute>} />
       <Route path="/instructor/notifikasi" element={<ProtectedRoute><Notifikasi /></ProtectedRoute>} />
+
+      {/* Admin */}
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="moderation/content" element={<ContentModeration />} />
+        <Route path="moderation/kyc" element={<InstructorKYC />} />
+        <Route path="content/manage" element={<ManageContent />} />
+        <Route path="content/categories" element={<CategoryManagement />} />
+        <Route path="users" element={<UserManagement />} />
+        <Route path="financials/transactions" element={<TransactionLog />} />
+        <Route path="financials/payouts" element={<PayoutRequests />} />
+        <Route path="reports" element={<Reports />} />
+        <Route path="settings" element={<PlatformSettings />} />
+      </Route>
 
       {/* Default */}
       <Route path="*" element={<Navigate to="/login" replace />} />

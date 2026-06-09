@@ -28,27 +28,28 @@ const LoginPage: React.FC = () => {
           <p className="text-text-secondary text-sm md:text-base mt-1">Masuk ke akun Katalearn Anda</p>
         </div>
 
-        <div className="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-border/50">
-          <div className="mb-5">
+        <div className="bg-white rounded-2xl p-6 md:p-8 shadow-md border border-border/50 flex flex-col gap-4">
+          <div>
             <label className="block text-sm font-semibold text-text-primary mb-2">Email</label>
             <input id="login-email" type="email" placeholder="Masukkan email Anda"
               value={email} onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3.5 bg-surface-input rounded-xl text-sm outline-none border-b-2 border-transparent focus:border-primary transition-colors" />
+              className="w-full px-4 py-3 bg-surface-input rounded-xl text-sm outline-none border-2 border-transparent focus:border-primary transition-colors" />
           </div>
-          <div className="mb-2">
+          <div>
             <label className="block text-sm font-semibold text-text-primary mb-2">Password</label>
             <input id="login-password" type="password" placeholder="Masukkan password"
               value={password} onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3.5 bg-surface-input rounded-xl text-sm outline-none border-b-2 border-transparent focus:border-primary transition-colors" />
+              className="w-full px-4 py-3 bg-surface-input rounded-xl text-sm outline-none border-2 border-transparent focus:border-primary transition-colors" />
+            <div className="flex justify-end mt-2">
+              <button className="text-sm font-medium text-accent hover:underline">Lupa Password?</button>
+            </div>
           </div>
-          <div className="flex justify-end mb-6">
-            <button className="text-sm font-medium text-accent hover:underline">Lupa Password?</button>
-          </div>
+          
           <button id="login-submit" onClick={handleLogin} disabled={loading}
-            className="w-full py-4 bg-accent text-white font-semibold rounded-xl shadow-lg shadow-accent/30 hover:bg-accent-dark active:scale-[0.98] transition-all disabled:opacity-60">
+            className="w-full mt-2 py-3.5 bg-accent text-white font-semibold rounded-xl shadow-md hover:bg-accent-dark active:scale-[0.98] transition-all disabled:opacity-60">
             {loading ? 'Memproses...' : 'Login'}
           </button>
-          <p className="text-center text-sm text-text-secondary mt-4">
+          <p className="text-center text-sm text-text-secondary mt-2">
             Belum punya akun? <button onClick={() => navigate('/register')} className="text-accent font-semibold hover:underline">Daftar Sekarang</button>
           </p>
         </div>

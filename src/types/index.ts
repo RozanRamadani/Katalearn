@@ -45,6 +45,8 @@ export interface Module {
   duration?: string;
   questionCount?: number;
   completed?: boolean;
+  content?: string;
+  videoUrl?: string;
 }
 
 export interface Article {

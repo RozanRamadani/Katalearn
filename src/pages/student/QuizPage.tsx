@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { quizQuestions } from '../../data/mockData';
+import { quizQuestions, courses } from '../../data/mockData';
 
 const QuizPage: React.FC = () => {
   const navigate = useNavigate();
+  const { courseId, moduleId } = useParams();
   const [started, setStarted] = useState(false);
   const [current, setCurrent] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -13,6 +14,23 @@ const QuizPage: React.FC = () => {
   const total = quizQuestions.length;
   const correct = Object.entries(answers).filter(([i, a]) => quizQuestions[Number(i)].correctAnswer === a).length;
   const score = Math.round((correct / total) * 100);
+
+  const course = courses.find(c => c.id === courseId);
+  const flatModules = course?.curriculum.flatMap(ch => ch.modules) || [];
+  const currentIdx = flatModules.findIndex(m => m.id === moduleId);
+  const nextModule = flatModules[currentIdx + 1];
+
+  const handleNextModule = () => {
+    if (nextModule) {
+      if (nextModule.type === 'quiz') {
+        navigate(`/student/quiz/${courseId}/${nextModule.id}`);
+      } else {
+        navigate(`/student/materi/${courseId}/${nextModule.id}`);
+      }
+    } else {
+      navigate(`/student/kursus/${courseId}`);
+    }
+  };
 
   const handleAnswer = (optIndex: number) => {
     setAnswers({ ...answers, [current]: optIndex });
@@ -47,7 +65,9 @@ const QuizPage: React.FC = () => {
           </div>
           <h1 className="font-heading text-2xl md:text-3xl font-bold text-text-primary">Quiz Selesai!</h1>
           <p className="text-text-secondary text-sm md:text-base mt-2">{correct} dari {total} jawaban benar</p>
-          <button onClick={() => navigate(-1)} className="w-full max-w-xs py-4 bg-primary text-white font-semibold rounded-xl mt-8 hover:bg-primary-dark active:scale-[0.98] transition-all">Kembali ke Materi</button>
+          <button onClick={handleNextModule} className="w-full max-w-xs py-4 bg-primary text-white font-semibold rounded-xl mt-8 hover:bg-primary-dark active:scale-[0.98] transition-all">
+            {nextModule ? 'Modul Selanjutnya' : 'Selesaikan Kursus'}
+          </button>
         </div>
       </div>
     );
