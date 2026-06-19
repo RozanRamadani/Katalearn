@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Home, FileText, DollarSign, User, BookOpen, Bell, Ticket } from 'lucide-react';
+import { Home, FileText, DollarSign, User, BookOpen, Bell, Ticket, MessageSquare } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 
 const navItems = [
@@ -93,6 +93,13 @@ const InstructorBottomNav: React.FC = () => {
         </nav>
 
         <div className="px-3 py-4 border-t border-border flex flex-col gap-1">
+          <button
+            onClick={() => navigate('/instructor/qna')}
+            className="flex items-center gap-3 px-4 py-3 rounded-xl text-text-secondary hover:bg-surface-input transition-all"
+          >
+            <MessageSquare size={20} />
+            <span className="text-sm">Tanya Jawab</span>
+          </button>
           <button
             onClick={() => navigate('/instructor/kupon')}
             className="flex items-center gap-3 px-4 py-3 rounded-xl text-text-secondary hover:bg-surface-input transition-all"

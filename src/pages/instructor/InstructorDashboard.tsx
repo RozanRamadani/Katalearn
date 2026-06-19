@@ -25,7 +25,7 @@ const InstructorDashboard: React.FC = () => {
     { icon: Upload, label: 'Upload Artikel', path: '/instructor/konten/artikel/buat', primary: true },
     { icon: Plus, label: 'Tambah Kursus', path: '/instructor/konten/kursus/buat', primary: false },
     { icon: Ticket, label: 'Kelola Kupon', path: '/instructor/kupon', primary: false },
-    { icon: MessageCircle, label: 'Q&A Siswa', path: '#', primary: false },
+    { icon: MessageCircle, label: 'Q&A Siswa', path: '/instructor/qna', primary: false },
   ];
 
   return (

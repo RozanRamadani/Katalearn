@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom';
 import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { CartProvider } from './contexts/CartContext';
+import { CourseProgressProvider } from './contexts/CourseProgressContext';
 
 // Auth
 import LoginPage from './pages/auth/LoginPage';
@@ -32,6 +33,7 @@ import Pendapatan from './pages/instructor/Pendapatan';
 import KelolaKupon from './pages/instructor/KelolaKupon';
 import Notifikasi from './pages/instructor/Notifikasi';
 import InstructorProfil from './pages/instructor/InstructorProfil';
+import TanyaJawab from './pages/instructor/TanyaJawab';
 
 // Admin
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -136,6 +138,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/instructor/konten/kursus/edit/:id" element={<ProtectedRoute><CreateKursus /></ProtectedRoute>} />
       <Route path="/instructor/konten/artikel/buat" element={<ProtectedRoute><CreateKursus /></ProtectedRoute>} />
       <Route path="/instructor/kupon" element={<ProtectedRoute><KelolaKupon /></ProtectedRoute>} />
+      <Route path="/instructor/qna" element={<ProtectedRoute><TanyaJawab /></ProtectedRoute>} />
       <Route path="/instructor/notifikasi" element={<ProtectedRoute><Notifikasi /></ProtectedRoute>} />
 
       {/* Admin */}
@@ -163,7 +166,9 @@ const App: React.FC = () => {
     <BrowserRouter>
       <AuthProvider>
         <CartProvider>
-          <AppRoutes />
+          <CourseProgressProvider>
+            <AppRoutes />
+          </CourseProgressProvider>
         </CartProvider>
       </AuthProvider>
     </BrowserRouter>

@@ -1,4 +1,4 @@
-import type { Course, Article, Transaction, QuizQuestion, User, Activity, RevenueData, TopCourse, Coupon, Notification } from '../types';
+import type { Course, Article, Transaction, QuizQuestion, User, Activity, RevenueData, TopCourse, Coupon, Notification, PayoutHistory } from '../types';
 
 export const currentStudent: User = {
   id: 'u1',
@@ -14,7 +14,7 @@ export const currentInstructor: User = {
   email: 'kurt.cobain@email.com',
   role: 'instructor',
   photoUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
-  kycStatus: 'verified',
+  kycStatus: 'not_started',
 };
 
 export const courses: Course[] = [
@@ -51,7 +51,7 @@ export const courses: Course[] = [
         id: 'ch1',
         title: 'Pengenalan React',
         modules: [
-          { id: 'm1', title: 'Apa itu React?', type: 'video', duration: '10:30', completed: true, videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4', content: '<p>React adalah pustaka JavaScript front-end sumber terbuka untuk membangun antarmuka pengguna atau komponen UI. React dikelola oleh Facebook dan komunitas pengembang individu dan perusahaan.</p><p>Dalam video ini, kita akan membahas:</p><ul><li>Sejarah singkat React</li><li>Mengapa menggunakan React</li><li>Konsep Virtual DOM</li></ul>' },
+          { id: 'm1', title: 'Apa itu React?', type: 'video', duration: '10:30', completed: true, videoUrl: 'https://vjs.zencdn.net/v/oceans.mp4', content: '<p>React adalah pustaka JavaScript front-end sumber terbuka untuk membangun antarmuka pengguna atau komponen UI. React dikelola oleh Facebook dan komunitas pengembang individu dan perusahaan.</p><p>Dalam video ini, kita akan membahas:</p><ul><li>Sejarah singkat React</li><li>Mengapa menggunakan React</li><li>Konsep Virtual DOM</li></ul>', notes: [{ id: 'n1', timestamp: 15.5, text: 'Konsep Virtual DOM sangat penting untuk efisiensi render' }, { id: 'n2', timestamp: 42.0, text: 'React diperkenalkan pada tahun 2013' }] },
           { id: 'm2', title: 'Setup Environment', type: 'text', duration: '15 min read', completed: true, content: '<h2>Persiapan Lingkungan Pengembangan (Setup Environment)</h2><p>Sebelum kita mulai menulis kode React, kita perlu menyiapkan beberapa alat:</p><h3>1. Node.js dan npm</h3><p>Unduh dan instal Node.js dari situs resminya. npm (Node Package Manager) akan otomatis terinstal bersama Node.js.</p><h3>2. Kode Editor</h3><p>Kami merekomendasikan <strong>Visual Studio Code</strong> karena cepat, ringan, dan memiliki banyak ekstensi berguna untuk pengembangan React.</p><h3>3. Ekstensi VS Code</h3><ul><li>ESLint</li><li>Prettier</li><li>ES7+ React/Redux/React-Native snippets</li></ul>' },
           { id: 'm3', title: 'Kuis: Pengenalan', type: 'quiz', questionCount: 5, completed: true },
         ],
@@ -438,3 +438,9 @@ export const notifications: Notification[] = [
 ];
 
 export const categories = ['Semua', 'Teknologi', 'Bisnis', 'Desain', 'Marketing', 'Pengembangan Diri'];
+
+export const payoutHistory: PayoutHistory[] = [
+  { id: 'p1', amount: 1500000, status: 'Success', date: '10 Jun 2026' },
+  { id: 'p2', amount: 2000000, status: 'Success', date: '01 Jun 2026' },
+  { id: 'p3', amount: 500000, status: 'Processing', date: '15 Jun 2026' },
+];

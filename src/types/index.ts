@@ -4,7 +4,13 @@ export interface User {
   email: string;
   role: 'student' | 'instructor' | 'admin';
   photoUrl: string;
-  kycStatus?: 'pending' | 'verified' | 'rejected';
+  kycStatus?: 'not_started' | 'pending' | 'verified' | 'rejected';
+}
+
+export interface VideoNote {
+  id: string;
+  timestamp: number;
+  text: string;
 }
 
 export interface Course {
@@ -47,6 +53,7 @@ export interface Module {
   completed?: boolean;
   content?: string;
   videoUrl?: string;
+  notes?: VideoNote[];
 }
 
 export interface Article {
@@ -146,4 +153,11 @@ export interface Activity {
   title: string;
   time: string;
   status: 'Disetujui' | 'Terjual' | 'Pending';
+}
+
+export interface PayoutHistory {
+  id: string;
+  amount: number;
+  status: 'Success' | 'Processing' | 'Failed';
+  date: string;
 }
