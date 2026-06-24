@@ -14,7 +14,7 @@ const LoginPage: React.FC = () => {
     setLoading(true);
     await login(email, password);
     setLoading(false);
-    navigate('/student');
+    navigate('/splash');
   };
 
   return (

@@ -16,7 +16,7 @@ const RegisterPage: React.FC = () => {
     setLoading(true);
     await register(name, email, password, role);
     setLoading(false);
-    navigate(role === 'instructor' ? '/instructor' : '/student');
+    navigate('/splash');
   };
 
   return (

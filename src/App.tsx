@@ -7,6 +7,7 @@ import { CourseProgressProvider } from './contexts/CourseProgressContext';
 // Auth
 import LoginPage from './pages/auth/LoginPage';
 import RegisterPage from './pages/auth/RegisterPage';
+import SplashScreen from './pages/auth/SplashScreen';
 
 // Student
 import StudentDashboard from './pages/student/StudentDashboard';
@@ -21,6 +22,7 @@ import KursusSaya from './pages/student/KursusSaya';
 import MateriKursus from './pages/student/MateriKursus';
 import QuizPage from './pages/student/QuizPage';
 import Sertifikat from './pages/student/Sertifikat';
+import CertificateViewer from './pages/student/CertificateViewer';
 import Profil from './pages/student/Profil';
 import Pengaturan from './pages/student/Pengaturan';
 import RiwayatTransaksi from './pages/student/RiwayatTransaksi';
@@ -99,8 +101,9 @@ const AppRoutes: React.FC = () => {
   return (
     <Routes>
       {/* Auth */}
-      <Route path="/login" element={isAuthenticated ? <Navigate to="/student" /> : <LoginPage />} />
-      <Route path="/register" element={isAuthenticated ? <Navigate to="/student" /> : <RegisterPage />} />
+      <Route path="/splash" element={isAuthenticated ? <SplashScreen /> : <Navigate to="/login" replace />} />
+      <Route path="/login" element={isAuthenticated ? <Navigate to="/splash" replace /> : <LoginPage />} />
+      <Route path="/register" element={isAuthenticated ? <Navigate to="/splash" replace /> : <RegisterPage />} />
 
       {/* Student with BottomNav */}
       <Route path="/student" element={<ProtectedRoute><StudentLayout /></ProtectedRoute>}>
@@ -123,6 +126,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/student/materi/:courseId" element={<ProtectedRoute><MateriKursus /></ProtectedRoute>} />
       <Route path="/student/materi/:courseId/:moduleId" element={<ProtectedRoute><MateriKursus /></ProtectedRoute>} />
       <Route path="/student/quiz/:courseId/:moduleId" element={<ProtectedRoute><QuizPage /></ProtectedRoute>} />
+      <Route path="/student/sertifikat/:id" element={<ProtectedRoute><CertificateViewer /></ProtectedRoute>} />
       <Route path="/student/notifikasi" element={<ProtectedRoute><Notifikasi /></ProtectedRoute>} />
 
       {/* Instructor with BottomNav */}
