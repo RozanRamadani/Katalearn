@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, CheckCircle2, XCircle, Grid, ChevronLeft, ChevronRight, AlertTriangle, Award, Loader2 } from 'lucide-react';
+import { ArrowLeft, Clock, CheckCircle2, XCircle, Grid, ChevronLeft, ChevronRight, AlertTriangle, Award, Loader2, HelpCircle } from 'lucide-react';
 import { quizQuestions, courses } from '../../data/mockData';
 import { useCourseProgress } from '../../contexts/CourseProgressContext';
 
