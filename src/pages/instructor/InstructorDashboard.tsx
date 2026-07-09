@@ -88,7 +88,7 @@ const InstructorDashboard: React.FC = () => {
                   </defs>
                   <XAxis dataKey="date" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
                   <YAxis tick={{ fontSize: 10 }} axisLine={false} tickLine={false} tickFormatter={(v) => `${v / 1000}k`} />
-                  <Tooltip formatter={(value: number) => [`Rp ${value.toLocaleString()}`, 'Pendapatan']} />
+                  <Tooltip formatter={(value: any) => [`Rp ${Number(value).toLocaleString()}`, 'Pendapatan']} />
                   <Area type="monotone" dataKey="revenue" stroke="#0A4D68" strokeWidth={2} fill="url(#colorRevenue)" />
                 </AreaChart>
               </ResponsiveContainer>

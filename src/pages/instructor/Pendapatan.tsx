@@ -151,7 +151,7 @@ const Pendapatan: React.FC = () => {
                       <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} dy={10} />
                       <YAxis tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} tickFormatter={(v) => `${v / 1000}k`} />
                       <Tooltip 
-                         formatter={(value: number) => [`Rp ${value.toLocaleString()}`, 'Pendapatan']} 
+                         formatter={(value: any) => [`Rp ${Number(value).toLocaleString()}`, 'Pendapatan']} 
                          contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}
                       />
                       <Area type="monotone" dataKey="revenue" stroke="#0A4D68" strokeWidth={3} fill="url(#colorRev2)" animationDuration={1500} />

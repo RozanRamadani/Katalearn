@@ -172,7 +172,7 @@ const TanyaJawab: React.FC = () => {
                                 <p>{msg.text}</p>
                                 
                                 {/* Contextual Timestamp Badge */}
-                                {msg.timestamp && (
+                                {'timestamp' in msg && msg.timestamp && (
                                    <button 
                                       onClick={() => setShowVideoModal(true)}
                                       className="mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-accent/10 border border-accent/20 text-accent-dark rounded-lg text-xs font-bold hover:bg-accent hover:text-white transition-colors"

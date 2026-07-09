@@ -83,7 +83,7 @@ const Reports: React.FC = () => {
                     <YAxis tick={{ fontSize: 12, fill: '#9BA8B5' }} axisLine={false} tickLine={false} tickFormatter={(val) => formatCurrency(val)} />
                     <Tooltip
                       contentStyle={{ background: '#0A4D68', color: '#fff', border: 'none', borderRadius: '12px', fontSize: '13px' }}
-                      formatter={(value: number) => [formatCurrency(value), 'Revenue']}
+                      formatter={(value: any) => [formatCurrency(Number(value)), 'Revenue']}
                       labelStyle={{ color: '#fff', fontWeight: 600 }}
                     />
                     <Line type="monotone" dataKey="revenue" stroke="#FF7B1C" strokeWidth={3} dot={{ r: 5, fill: '#FF7B1C', stroke: '#fff', strokeWidth: 2 }} activeDot={{ r: 7 }} />
